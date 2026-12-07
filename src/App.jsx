@@ -1,25 +1,33 @@
-const COMMUNITY_NUMBERS = [
-  '919961339296',
-  '918129053738',
-  '918891833738',
-  '919249551670',
-]
-const COMMUNITY_MESSAGE = 'How can i join greenbonds free traders community?'
-const COMMUNITY_INDEX_KEY = 'greenbonds-community-index'
+import {
+  COMMUNITY_MESSAGE,
+  COMMUNITY_NUMBERS,
+  communityUrl,
+  nextCommunityIndex,
+} from '../lib/community.js'
 
-function nextCommunityUrl() {
-  const stored = Number(localStorage.getItem(COMMUNITY_INDEX_KEY) || '0')
-  const index = Number.isFinite(stored) ? stored % COMMUNITY_NUMBERS.length : 0
-  const next = (index + 1) % COMMUNITY_NUMBERS.length
-  localStorage.setItem(COMMUNITY_INDEX_KEY, String(next))
+let openingCommunity = false
 
-  const text = encodeURIComponent(COMMUNITY_MESSAGE)
-  return `https://wa.me/${COMMUNITY_NUMBERS[index]}?text=${text}`
-}
-
-function joinCommunity(event) {
+async function joinCommunity(event) {
   event.preventDefault()
-  window.open(nextCommunityUrl(), '_blank', 'noopener,noreferrer')
+  if (openingCommunity) return
+  openingCommunity = true
+
+  const popup = window.open('', '_blank')
+  if (popup) popup.opener = null
+
+  try {
+    const index = await nextCommunityIndex()
+    const url = communityUrl(index)
+    if (popup) popup.location.href = url
+    else window.location.assign(url)
+  } catch {
+    const index = Math.floor(Date.now() / 1000) % COMMUNITY_NUMBERS.length
+    const url = communityUrl(index)
+    if (popup) popup.location.href = url
+    else window.location.assign(url)
+  } finally {
+    openingCommunity = false
+  }
 }
 
 function Mark() {
