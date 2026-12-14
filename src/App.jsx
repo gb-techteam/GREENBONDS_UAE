@@ -60,20 +60,20 @@ export default function App() {
           <Corners />
 
           <div className="mx-auto flex w-full flex-col items-center text-center">
-            <p className="mb-6 flex items-center gap-2 text-sm font-medium text-white max-md:mb-5">
+            <p className="mb-6 flex items-center gap-2 whitespace-nowrap text-sm font-medium text-white max-md:mb-5">
               <Mark />
               Greenbonds
             </p>
 
             <div className="title-fit w-full">
-              <h1 className="headline text-balance text-white">
+              <h1 className="headline text-white">
                 Greenbonds International UAE
               </h1>
             </div>
 
             <p className="subhead mt-4 max-w-md text-balance text-white/75 max-md:mt-4 max-md:max-w-[17.5rem]">
-              A practical platform for green bonds and sustainable investing in
-              the UAE. Launching soon.
+              A practical platform for <span className="whitespace-nowrap">greenbonds</span> and
+              sustainable investing in the UAE. Launching soon.
             </p>
 
             <a
